@@ -7,8 +7,8 @@
     "CommandsMixin",
     "MinecraftServerMixin",
     "PlayerDataStorageMixin",
+    "SerializableChunkDataMixin",
     "SimpleRegionStorageMixin",
-    "StructureCheckMixin",
     "StructureUpdaterMixin",
     "TemplateSourceMixin"
   ],

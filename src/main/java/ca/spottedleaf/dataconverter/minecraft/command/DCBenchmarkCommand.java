@@ -14,7 +14,7 @@ public final class DCBenchmarkCommand {
     public static void register(final CommandDispatcher<CommandSourceStack> dispatcher) {
         dispatcher.register(
             literal("dcbenchmark").requires((final CommandSourceStack src) -> {
-                return Commands.hasPermission(Commands.LEVEL_ADMINS).test(src) || !(src.getServer() instanceof DedicatedServer);
+                return Commands.hasPermission(net.minecraft.commands.CommandPermissionLevels.LEVEL_ADMINS).test(src) || !(src.getServer() instanceof DedicatedServer);
             }).then(literal("reset")
                 .executes(DCBenchmarkCommand::reset)
             )

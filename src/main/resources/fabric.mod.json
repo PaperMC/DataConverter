@@ -17,6 +17,6 @@
   ],
   "depends": {
     "fabricloader": ">=${loader_version}",
-    "minecraft": "26.3"
+    "minecraft": "26.4.1"
   }
 }
