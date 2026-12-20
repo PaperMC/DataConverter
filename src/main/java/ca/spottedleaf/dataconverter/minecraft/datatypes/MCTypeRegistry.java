@@ -25,7 +25,7 @@ public final class MCTypeRegistry {
     public static final MCDataType ENTITY_CHUNK        = new MCDataType("EntityChunk");
     public static final IDDataType TILE_ENTITY         = new IDDataType("TileEntity");
     public static final IDDataType ITEM_STACK          = new IDDataType("ItemStack");
-    public static final MCDataType BLOCK_STATE         = new MCDataType("BlockState");
+    public static final DynamicDataType BLOCK_STATE    = new DynamicDataType("BlockState"); // map, or since 26.3 only the block name for default states
     public static final MCValueType FLAT_BLOCK_STATE   = new MCValueType("FlatBlockState");
     public static final MCDataType DATA_COMPONENTS     = new MCDataType("DataComponents");
     public static final MCDataType VILLAGER_TRADE      = new MCDataType("VillagerTrade");
@@ -324,7 +324,6 @@ public final class MCTypeRegistry {
         // V1.21.2
         V4054.register();
         V4055.register();
-        V4057.register();
         V4059.register();
         V4061.register();
         V4064.register();
@@ -400,6 +399,21 @@ public final class MCTypeRegistry {
         V4888.register();
         V4892.register();
         // V4899: Same as for V4766
+
+        // V26.3
+        V4996.register();
+        V4997.register();
+        // V5000 adds the simple cushion entity.
+        // V5001 only changes DEBUG_PROFILE, which is not handled by DataConverter.
+        V5002.register();
+        V5006.register();
+        V5007.register();
+        V5008.register();
+        V5009.register();
+        V5012.register();
+        V5013.register();
+        V5014.register();
+        V5016.register();
     }
 
     private MCTypeRegistry() {}

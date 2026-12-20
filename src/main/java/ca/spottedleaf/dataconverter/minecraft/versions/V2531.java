@@ -16,7 +16,11 @@ public final class V2531 {
     public static void register() {
         MCTypeRegistry.BLOCK_STATE.addStructureConverter(new DataConverter<>(VERSION) {
             @Override
-            public MapType convert(final MapType data, final long sourceVersion, final long toVersion) {
+            public Object convert(final Object input, final long sourceVersion, final long toVersion) {
+                if (!(input instanceof MapType data)) {
+                    return null;
+                }
+
                 if (!"minecraft:redstone_wire".equals(data.getString("Name"))) {
                     return null;
                 }

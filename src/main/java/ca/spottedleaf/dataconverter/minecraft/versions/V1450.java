@@ -13,7 +13,11 @@ public final class V1450 {
     public static void register() {
         MCTypeRegistry.BLOCK_STATE.addStructureConverter(new DataConverter<>(VERSION) {
             @Override
-            public MapType convert(final MapType data, final long sourceVersion, final long toVersion) {
+            public Object convert(final Object input, final long sourceVersion, final long toVersion) {
+                if (!(input instanceof MapType data)) {
+                    return null;
+                }
+
                 final MapType ret = HelperBlockFlatteningV1450.flattenNBT(data);
                 return ret == data ? null : ret.copy(); // copy to avoid problems with later state datafixers
             }

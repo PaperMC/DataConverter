@@ -441,6 +441,13 @@ public final class V99 {
                 WalkerUtils.convertListPath(MCTypeRegistry.TILE_ENTITY, root, "blocks", "nbt", fromVersion, toVersion);
                 WalkerUtils.convertList(MCTypeRegistry.BLOCK_STATE, root, "palette", fromVersion, toVersion);
 
+                final ListType palettes = root.getListUnchecked("palettes");
+                if (palettes != null) {
+                    for (int i = 0, len = palettes.size(); i < len; ++i) {
+                        WalkerUtils.convert(MCTypeRegistry.BLOCK_STATE, palettes.getList(i, null), fromVersion, toVersion);
+                    }
+                }
+
                 return null;
             }
         });
